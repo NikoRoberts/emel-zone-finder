@@ -241,3 +241,64 @@ MIT
 - [Turborepo Documentation](https://turbo.build/repo/docs)
 - [NativeWind Documentation](https://www.nativewind.dev/)
 - [EMEL Parking Zones](https://www.emel.pt/pt/disticos/estacionamento-na-via-publica/consulta-de-zonas/)
+
+---
+
+## Real EMEL Zone Data
+
+This app now includes **real EMEL parking zone data** from EMEL's ArcGIS FeatureServer!
+
+### Data Source
+
+- **ArcGIS Web Map**: https://emel.maps.arcgis.com/apps/webappviewer/index.html?id=edfac8cdde76455d9bf75755af99e387
+- **FeatureServer URL**: https://services7.arcgis.com/VI34LdaZXM3uSRIn/arcgis/rest/services/Zonas/FeatureServer/0
+- **Total Zones**: 190 parking zones across Lisbon
+- **Data Format**: GeoJSON with polygon boundaries
+
+### Zone Data Structure
+
+Each zone includes:
+- **NumZona**: Zone number (e.g., "001", "003")
+- **Zona**: Zone name (e.g., "Berna /Valbom", "Parque")
+- **Ativo**: Active status (1 = active, 2 = in implementation)
+- **Geometry**: Polygon coordinates (latitude/longitude)
+
+### Zone Types (Inferred)
+
+Since EMEL uses neighborhood-based zones rather than color-coded zones, the app infers visual types:
+
+- **Green** (Zones 1-20): Central Lisbon zones - €0.80/hour
+- **Yellow** (Zones 21-50): Mid-range zones - €0.50/hour
+- **Blue** (Zones 51-100): Outer zones - €0.30/hour
+- **Resident** (Zones 101+): Residential zones
+
+> **Note**: Zone pricing is generic. Update `scripts/scrape-emel-zones.ts` with actual EMEL pricing for accurate rates.
+
+### Updating Zone Data
+
+To refresh zone data from EMEL:
+
+```bash
+# 1. Download latest GeoJSON
+curl 'https://services7.arcgis.com/VI34LdaZXM3uSRIn/arcgis/rest/services/Zonas/FeatureServer/0/query?where=1=1&outFields=*&returnGeometry=true&f=geojson' -o scripts/emel-zones.geojson
+
+# 2. Re-import to Convex
+cd scripts
+CONVEX_URL=https://your-project.convex.cloud bun run scrape-emel-zones.ts
+```
+
+### Sample Zones
+
+- **001**: Berna /Valbom
+- **003**: Parque
+- **005**: Avenida da Liberdade
+- **006**: S. Mamede
+- **007**: Santa Marta
+- **008**: Alameda
+- **009**: Chile
+- **010**: Avenidas Novas
+- **011**: Bairro Alto
+- **012**: Chiado
+
+...and 180 more zones covering all of Lisbon!
+
