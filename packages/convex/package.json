@@ -1,0 +1,16 @@
+{
+  "name": "@emel/convex",
+  "version": "0.0.0",
+  "main": "./convex/_generated",
+  "types": "./convex/_generated",
+  "scripts": {
+    "dev": "convex dev",
+    "build": "convex deploy"
+  },
+  "dependencies": {
+    "convex": "^1.16.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
